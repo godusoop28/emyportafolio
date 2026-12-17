@@ -1,9 +1,167 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import NexaMark from "./NexaMark";
+import ProjectGallery, { type ProjectImage } from "./ProjectGallery";
 
-const projects = [
+type MockupContent = {
+  primary: string;
+  secondary: string;
+  bg: string;
+  displayUrl: string;
+  displayName: string;
+  items: { label: string; value: string }[];
+};
+
+type Project = {
+  title: string;
+  subtitle: string;
+  description: string;
+  url: string;
+  /** Texto de la etiqueta cuando el proyecto no tiene enlace público. */
+  status?: string;
+  tags: string[];
+  accentColor: string;
+  accentColorLight: string;
+  gradientFrom: string;
+  gradientTo: string;
+  /** Capturas reales. Sin capturas se dibuja el mockup. */
+  images?: ProjectImage[];
+  mockupType?: string;
+  mockupContent?: MockupContent;
+};
+
+type SmallProject = {
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  accentColor: string;
+  initials: string;
+  image?: ProjectImage;
+};
+
+// Las capturas de sistemas internos usan datos ficticios; nunca información de clientes.
+const projects: Project[] = [
+  {
+    title: "Apsara",
+    subtitle: "Gestión financiera multiempresa",
+    description:
+      "Plataforma que moderniza dos sistemas heredados en Microsoft Access: créditos con distintas modalidades de pago, cobranza, garantías, inversiones, tesorería, conciliación bancaria, documentos y reportes. Las reglas financieras se comparten entre el front y la API, que valida y guarda cada operación. Incluye migración de datos desde Access, sesiones seguras con Argon2id, permisos por rol y empresa, y bitácora de auditoría.",
+    url: "",
+    status: "Sistema privado",
+    tags: ["Next.js", "TypeScript", "Node.js", "Express 5", "PostgreSQL", "Zod", "Recharts", "Migración Access"],
+    accentColor: "#0F9D76",
+    accentColorLight: "#5EEAD4",
+    gradientFrom: "#063B34",
+    gradientTo: "#02110F",
+    images: [
+      { src: "/projects/apsara-dashboard.webp", alt: "Panel ejecutivo de Apsara" },
+      { src: "/projects/apsara-creditos.webp", alt: "Cartera de créditos" },
+      { src: "/projects/apsara-cobranza.webp", alt: "Cobranza y saldos pendientes" },
+      { src: "/projects/apsara-inversiones.webp", alt: "Cartera de inversiones" },
+    ],
+  },
+  {
+    title: "Barbaro Interiorismo",
+    subtitle: "Cotizaciones, pedidos y costos de mobiliario",
+    description:
+      "Sistema administrativo para una empresa de muebles a medida: catálogo de productos y materiales, motor configurable de costos y precios, cotizaciones con revisiones y PDF, pedidos, anticipos y pagos, proveedores y roles granulares. Las cotizaciones conservan sus precios históricos. API en Spring Boot probada contra PostgreSQL real y front en Next.js con pruebas de extremo a extremo.",
+    url: "",
+    status: "Sistema privado",
+    tags: ["Next.js 16", "Spring Boot", "Java 21", "PostgreSQL", "TanStack Query", "Flyway", "Cloudinary", "Playwright"],
+    accentColor: "#B0704F",
+    accentColorLight: "#E7B99A",
+    gradientFrom: "#3D211B",
+    gradientTo: "#120907",
+    images: [
+      { src: "/projects/barbaro-cotizaciones.webp", alt: "Historial de cotizaciones" },
+      { src: "/projects/barbaro-pedidos.webp", alt: "Seguimiento de pedidos y pagos" },
+      { src: "/projects/barbaro-materiales.webp", alt: "Catálogo de materiales" },
+      { src: "/projects/barbaro-dashboard.webp", alt: "Resumen de la operación" },
+    ],
+  },
+  {
+    title: "SALTER",
+    subtitle: "Sistema de operación de paquetería",
+    description:
+      "Sistema completo para una empresa de paquetería: captura de guías con carrito de bultos, importación masiva desde Excel, manifiestos por ruta de embarque (Viaja / No viaja, cierre, autorización y despacho), recepción por folio compatible con lector de códigos, asignación a repartidores, incidencias, reportes CSV/Excel/PDF y rastreo público. Seis roles con permisos granulares, máquina de estados de guías y bitácora de auditoría. API en Java 21 + Spring Boot con migraciones Flyway y pruebas sobre PostgreSQL real.",
+    url: "https://salterweb.vercel.app/",
+    tags: ["Next.js", "Spring Boot", "Java 21", "PostgreSQL", "Flyway", "JWT HttpOnly", "Docker"],
+    accentColor: "#F97316",
+    accentColorLight: "#FDBA74",
+    gradientFrom: "#431407",
+    gradientTo: "#140601",
+    images: [
+      { src: "/projects/salter-dashboard.webp", alt: "Panel general de SALTER" },
+      { src: "/projects/salter-paquetes.webp", alt: "Gestión de paquetes" },
+      { src: "/projects/salter-rastreo.webp", alt: "Rastreo público de envíos" },
+      { src: "/projects/salter-incidencias.webp", alt: "Seguimiento de incidencias" },
+    ],
+  },
+  {
+    title: "Century 21 Genera",
+    subtitle: "Expedientes, contratos y CRM inmobiliario",
+    description:
+      "Plataforma interna para una inmobiliaria: expedientes con recepción y revisión documental, lectura de datos con IA, validación de consistencia, contrato de intermediación y firma digital. El cliente sube documentos y firma desde un portal público. Incluye CRM con embudo de leads y ruleta de asesores, asistente de WhatsApp con IA, calendario, encuestas NPS, control de llaves y sincronización con 21Online. Web en Next.js, monolito modular en Spring Boot y app móvil en Flutter.",
+    url: "",
+    status: "Sistema privado",
+    tags: ["Next.js", "Spring Boot 4", "Spring Modulith", "Flutter", "PostgreSQL", "S3", "OpenAI", "WhatsApp Cloud API"],
+    accentColor: "#C9A74A",
+    accentColorLight: "#E6CF8B",
+    gradientFrom: "#3A2E0E",
+    gradientTo: "#0E0B03",
+    images: [
+      { src: "/projects/genera-dashboard.webp", alt: "Dashboard del CRM de Genera" },
+      { src: "/projects/genera-leads.webp", alt: "Listado de leads con asesor y etapa" },
+    ],
+  },
+  {
+    title: "Ruby AI",
+    subtitle: "Asistente personal con IA — Windows y Android",
+    description:
+      "Asistente personal con holograma animado, voz y memoria cifrada. Conversa por voz con transcripción local (Whisper) y síntesis de voz (Kokoro), combina un LLM local con la API de Claude, controla aplicaciones de Windows, procesa facturas CFDI y genera reportes en Excel, y puede ejecutar tareas de programación en ramas aisladas mostrando el diff para aprobación. App en Flutter (Windows + Android) y backend local en Python/FastAPI, con más de 300 pruebas automatizadas.",
+    url: "",
+    status: "Uso personal",
+    tags: ["Flutter", "Python", "FastAPI", "Claude API", "LLM local", "Whisper", "Kotlin"],
+    accentColor: "#E11D48",
+    accentColorLight: "#FB7185",
+    gradientFrom: "#4C0519",
+    gradientTo: "#12010A",
+    images: [
+      { src: "/projects/ruby.webp", alt: "Pantalla de inicio de Ruby en Windows" },
+    ],
+  },
+  {
+    title: "EMBERS",
+    subtitle: "Sitio editorial para marca de moda",
+    description:
+      "Landing tipo lookbook para una marca de moda contemporánea. Presenta colección, esencia y diseñadora con fotografía a pantalla completa, tipografía editorial y transiciones sutiles, a partir de los recursos oficiales de la marca.",
+    url: "https://embers-seven.vercel.app/",
+    tags: ["Next.js 16", "TypeScript", "Tailwind CSS 4", "Motion"],
+    accentColor: "#C2703D",
+    accentColorLight: "#F0B48A",
+    gradientFrom: "#3B1D0E",
+    gradientTo: "#110804",
+    images: [
+      { src: "/projects/embers.webp", alt: "Portada del sitio de EMBERS" },
+    ],
+  },
+  {
+    title: "ACI Consultoría",
+    subtitle: "Sitio web de consultoría financiera",
+    description:
+      "Sitio corporativo para una consultoría de seguros, inversiones y ahorro. Organiza servicios, aliados, opiniones y ubicación, y lleva al visitante a agendar una cita.",
+    url: "https://aciweb.vercel.app/",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"],
+    accentColor: "#3B4BC8",
+    accentColorLight: "#A5B4FC",
+    gradientFrom: "#1B2266",
+    gradientTo: "#070A1F",
+    images: [
+      { src: "/projects/aci.webp", alt: "Inicio del sitio de ACI Consultoría" },
+    ],
+  },
   {
     title: "FS Therapy",
     subtitle: "Sitio web de fisioterapeuta",
@@ -15,19 +173,9 @@ const projects = [
     accentColorLight: "#60A5FA",
     gradientFrom: "#1E3A5F",
     gradientTo: "#0F2027",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#3B82F6",
-      secondary: "#60A5FA",
-      bg: "#0D1B2A",
-      displayName: "FS Therapy",
-      displayUrl: "fstherapyfernandodelgado.com",
-      items: [
-        { label: "Servicios", value: "8" },
-        { label: "Especialidades", value: "4" },
-        { label: "Años exp.", value: "10+" },
-      ],
-    },
+    images: [
+      { src: "/projects/fstherapy.webp", alt: "Inicio del sitio de FS Therapy" },
+    ],
   },
   {
     title: "Proyecto Resiliente",
@@ -40,19 +188,9 @@ const projects = [
     accentColorLight: "#34D399",
     gradientFrom: "#064E3B",
     gradientTo: "#022C22",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#10B981",
-      secondary: "#34D399",
-      bg: "#0A1A14",
-      displayUrl: "proyectoresiliente.org",
-      displayName: "Proyecto Resiliente",
-      items: [
-        { label: "Usuarios", value: "230" },
-        { label: "Recursos", value: "85" },
-        { label: "Eventos", value: "12" },
-      ],
-    },
+    images: [
+      { src: "/projects/resiliente.webp", alt: "Inicio de Proyecto Resiliente" },
+    ],
   },
   {
     title: "Aureon Ingeniería",
@@ -65,19 +203,9 @@ const projects = [
     accentColorLight: "#FCD34D",
     gradientFrom: "#78350F",
     gradientTo: "#1C0800",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#F59E0B",
-      secondary: "#FCD34D",
-      bg: "#130A00",
-      displayUrl: "aureoningenieria.com.mx",
-      displayName: "Aureon Ingeniería",
-      items: [
-        { label: "Proyectos", value: "50+" },
-        { label: "Servicios", value: "12" },
-        { label: "Cobertura", value: "5 estados" },
-      ],
-    },
+    images: [
+      { src: "/projects/aureon.webp", alt: "Inicio de Aureon Ingeniería" },
+    ],
   },
   {
     title: "Bety Web",
@@ -90,19 +218,9 @@ const projects = [
     accentColorLight: "#A78BFA",
     gradientFrom: "#2E1065",
     gradientTo: "#0F0A1F",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#8B5CF6",
-      secondary: "#A78BFA",
-      bg: "#0A0614",
-      displayUrl: "betyweb.vercel.app",
-      displayName: "Beatriz García",
-      items: [
-        { label: "Servicios", value: "8" },
-        { label: "Experiencia", value: "6 años" },
-        { label: "Pacientes", value: "200+" },
-      ],
-    },
+    images: [
+      { src: "/projects/bety.webp", alt: "Inicio del sitio de Beatriz Castañeda" },
+    ],
   },
   {
     title: "Karlita Web",
@@ -115,19 +233,9 @@ const projects = [
     accentColorLight: "#F9A8D4",
     gradientFrom: "#500724",
     gradientTo: "#1A0010",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#EC4899",
-      secondary: "#F9A8D4",
-      bg: "#100008",
-      displayUrl: "karlitaweb.vercel.app",
-      displayName: "Karlita",
-      items: [
-        { label: "Proyectos", value: "24" },
-        { label: "Galería", value: "60+" },
-        { label: "Clientes", value: "18" },
-      ],
-    },
+    images: [
+      { src: "/projects/karlita.webp", alt: "Inicio del portafolio de Karlita Rodríguez" },
+    ],
   },
   {
     title: "MercActiva",
@@ -140,27 +248,17 @@ const projects = [
     accentColorLight: "#67E8F9",
     gradientFrom: "#0C4A6E",
     gradientTo: "#040F1C",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#06B6D4",
-      secondary: "#67E8F9",
-      bg: "#030D18",
-      displayUrl: "mercactivapublicidad.com",
-      displayName: "MercActiva",
-      items: [
-        { label: "Servicios", value: "12+" },
-        { label: "Clientes", value: "30+" },
-        { label: "Campañas", value: "80+" },
-      ],
-    },
+    images: [
+      { src: "/projects/mercactiva.webp", alt: "Inicio de MercActiva" },
+    ],
   },
   {
     title: "HAREMS",
     subtitle: "Plataforma SaaS de compañía con IA",
     description:
-      "Plataforma de chat con personajes impulsados por inteligencia artificial. Sistema de planes y créditos (Free, Trial, Premium, VIP), generación de imágenes con IA, autenticación JWT y galería de personajes con perfiles narrativos. Backend en Spring Boot integrado con OpenRouter para las respuestas de IA, frontend en Next.js.",
+      "Plataforma de chat con personajes impulsados por inteligencia artificial. Sistema de planes y créditos (Free, Trial, Premium, VIP) con pagos en línea, generación de imágenes con IA, autenticación JWT y galería de personajes con perfiles narrativos. Backend en Spring Boot 4 con MySQL, web en Next.js y app nativa en Flutter con paridad completa, preparada para publicación en Google Play.",
     url: "",
-    tags: ["Next.js", "Spring Boot", "IA · OpenRouter", "JWT", "Suscripciones"],
+    tags: ["Next.js", "Flutter", "Spring Boot", "MySQL", "IA · OpenRouter", "Pagos", "Google Play"],
     accentColor: "#38BDF8",
     accentColorLight: "#7DD3FC",
     gradientFrom: "#0C2A3E",
@@ -175,7 +273,7 @@ const projects = [
       items: [
         { label: "Personajes", value: "IA" },
         { label: "Planes", value: "4" },
-        { label: "Créditos", value: "Chat/Img" },
+        { label: "Plataformas", value: "Web/App" },
       ],
     },
   },
@@ -184,25 +282,15 @@ const projects = [
     subtitle: "Plataforma de inversión inmobiliaria",
     description:
       "Plataforma completa para empresa de inversión inmobiliaria: sitio público con catálogo de propiedades, proceso de inversión, cobertura, testimonios y formulario de captación de leads, más un panel administrativo para gestionar el flujo de inversiones por etapas (oferta, visita, documentación, remodelación). Frontend en Next.js y API REST en Spring Boot.",
-    url: "",
+    url: "https://renovainversiones.vercel.app/",
     tags: ["Next.js", "Spring Boot", "Panel Admin", "API REST", "TailwindCSS"],
     accentColor: "#2C65F2",
     accentColorLight: "#C0E001",
     gradientFrom: "#0C0F58",
     gradientTo: "#030418",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#2C65F2",
-      secondary: "#C0E001",
-      bg: "#060A1F",
-      displayUrl: "renova-inversiones (en desarrollo)",
-      displayName: "Renova Inversiones",
-      items: [
-        { label: "Propiedades", value: "Catálogo" },
-        { label: "Inversiones", value: "Panel" },
-        { label: "Etapas", value: "Pipeline" },
-      ],
-    },
+    images: [
+      { src: "/projects/renovainv.webp", alt: "Sitio público de Renova" },
+    ],
   },
   {
     title: "Century 21 Inova",
@@ -230,54 +318,37 @@ const projects = [
     },
   },
   {
-    title: "Inova Admin Panel",
-    subtitle: "Dashboard administrativo de datos inmobiliarios",
+    title: "Inova Panel + API",
+    subtitle: "Panel, backend y motor de asignación de leads",
     description:
-      "Panel administrativo que centraliza la información generada por el ecosistema de automatización de Century 21 Inova. Consume datos desde Google Sheets y una API inmobiliaria externa, con autenticación propia y sincronización opcional vía webhook, para darle a los asesores una interfaz simple de consulta y operación sobre los leads procesados.",
+      "Evolución del ecosistema de Century 21 Inova a un sistema propio: panel administrativo en Next.js con Prisma y un backend en Spring Boot que recibe los leads de WhatsApp vía webhooks, los asigna con un motor propio (asesor de la propiedad, ruleta ponderada y rondas por horario con bloqueos transaccionales), avisa al asesor con cola de reintentos, integra EasyBroker y ofrece un asistente conversacional con OpenAI para búsqueda de propiedades, además de reportes para propietarios.",
     url: "",
-    tags: ["Next.js", "TypeScript", "Google Sheets API", "EasyBroker", "Auth"],
+    status: "Sistema privado",
+    tags: ["Next.js", "Prisma", "Spring Boot", "PostgreSQL", "OpenAI", "EasyBroker", "ManyChat"],
     accentColor: "#AF8E41",
     accentColorLight: "#C6A664",
     gradientFrom: "#3A2F12",
     gradientTo: "#0F0B03",
-    mockupType: "browser",
-    mockupContent: {
-      primary: "#AF8E41",
-      secondary: "#C6A664",
-      bg: "#1A1610",
-      displayUrl: "inova-panel (en desarrollo)",
-      displayName: "Inova Admin Panel",
-      items: [
-        { label: "Fuentes", value: "3 APIs" },
-        { label: "Vista", value: "Dashboard" },
-        { label: "Acceso", value: "Login" },
-      ],
-    },
+    images: [
+      { src: "/projects/innova-dashboard.webp", alt: "Prototipo del panel de control" },
+      { src: "/projects/innova-leads.webp", alt: "Prototipo del listado de leads" },
+      { src: "/projects/innova-flujo.webp", alt: "Prototipo del flujo de captación" },
+    ],
   },
   {
     title: "Menzo",
-    subtitle: "Red social móvil para comunidades",
+    subtitle: "Red social para comunidades — móvil y web",
     description:
-      "Aplicación social móvil orientada a pequeñas comunidades: perfiles, membresías, roles, feeds y personalización de apariencia por comunidad. Backend propio con autenticación JWT y refresh tokens, subida de archivos y health checks. Cerca de 36 pantallas desarrolladas en Flutter, con build y despliegue configurados para Android.",
-    url: "",
-    tags: ["Flutter", "Dart", "Spring Boot", "PostgreSQL", "JWT"],
+      "Red social para comunidades con perfiles, roles, feeds, chat en tiempo real, salas LIVE con voz y Menzi DJ, que sincroniza música entre los participantes. Incluye moderación, mascotas, stickers y personalización por comunidad. App en Flutter y cliente web en Next.js sobre una misma API en Spring Boot con JWT y WebSocket.",
+    url: "https://menzoweb.vercel.app/",
+    tags: ["Flutter", "Riverpod", "Next.js", "Spring Boot", "PostgreSQL", "WebSocket / STOMP", "Agora"],
     accentColor: "#0D9488",
     accentColorLight: "#2DD4BF",
     gradientFrom: "#042F2E",
     gradientTo: "#01100F",
-    mockupType: "phone",
-    mockupContent: {
-      primary: "#0D9488",
-      secondary: "#2DD4BF",
-      bg: "#01100F",
-      displayUrl: "36+ pantallas · Android",
-      displayName: "Menzo",
-      items: [
-        { label: "Pantallas", value: "36+" },
-        { label: "Backend", value: "REST + JWT" },
-        { label: "Plataforma", value: "Android" },
-      ],
-    },
+    images: [
+      { src: "/projects/menzo.webp", alt: "Acceso a Menzo en la web" },
+    ],
   },
   {
     title: "Sunnyday",
@@ -306,7 +377,25 @@ const projects = [
   },
 ];
 
-const smallProjects = [
+const smallProjects: SmallProject[] = [
+  {
+    title: "FixFlow Mobile",
+    subtitle: "Reporte ciudadano de incidencias — Flutter",
+    description:
+      "App móvil para reportar y gestionar incidencias urbanas con home por rol (ciudadano, operativo, administrador). Arquitectura limpia en capas con MVVM, modo mock sin servidor, sesión segura y pruebas unitarias, de interfaz y de integración. Desarrollada en equipo con ScrumBan.",
+    tags: ["Flutter", "MVVM", "go_router", "Dio", "Testing", "Spring Boot"],
+    accentColor: "#3B82F6",
+    initials: "FF",
+  },
+  {
+    title: "Quiz de cultura general",
+    subtitle: "Mini juego web — React + Vite",
+    description:
+      "Juego de 43 preguntas de dificultad progresiva con modo cronometrado, puntuación, explicación tras cada respuesta, modo anime con APIs públicas, récord local, atajos de teclado, sonidos generados con Web Audio y confeti. Accesible y respetuoso con prefers-reduced-motion.",
+    tags: ["React", "Vite", "Web Audio", "Accesibilidad"],
+    accentColor: "#F472B6",
+    initials: "QZ",
+  },
   {
     title: "FisioPro",
     subtitle: "App móvil clínica — React Native",
@@ -345,21 +434,23 @@ const smallProjects = [
   },
   {
     title: "CRM RENOVA",
-    subtitle: "CRM inmobiliario — Monday.com + Make",
+    subtitle: "CRM inmobiliario — de Monday.com a sistema propio",
     description:
-      "CRM operativo para empresa inmobiliaria con flujo completo desde captación hasta titulación. Tablero estructurado en Monday.com con fases, estados y automatizaciones. Integración Make + ManyChat para captura automática de leads desde WhatsApp. Dashboard directivo con KPIs operativos.",
-    tags: ["Monday.com", "Make", "CRM", "Automatización", "ManyChat"],
+      "CRM operativo para una empresa inmobiliaria, desde la captación hasta la titulación. Comenzó como tablero en Monday.com con Make y ManyChat, y evolucionó a un sistema web propio con pipeline, visitas, expedientes, tareas y reportes por rol.",
+    tags: ["Next.js", "MySQL", "Monday.com", "Make", "ManyChat"],
     accentColor: "#6366F1",
     initials: "CR",
+    image: { src: "/projects/renovacrm.webp", alt: "Pipeline de operaciones de RENOVA" },
   },
   {
     title: "ALIVOS",
     subtitle: "Plataforma de cursos — Estimulación Temprana",
     description:
       "Plataforma educativa (LMS) a medida con área de alumnos (cursos, módulos, lecciones, progreso, compras) y panel administrativo completo, incluyendo otorgamiento manual de accesos. Backend en Spring Boot con PostgreSQL, video vía Vimeo API y despliegue en Render + Vercel.",
-    tags: ["Spring Boot", "PostgreSQL", "Vimeo API", "Render", "E-learning"],
+    tags: ["Next.js", "Spring Boot", "PostgreSQL", "Vimeo API", "Render", "E-learning"],
     accentColor: "#14B8A6",
     initials: "AL",
+    image: { src: "/projects/alivos.webp", alt: "Inicio de la plataforma ALIVOS Kids" },
   },
   {
     title: "Tapas y Envases",
@@ -378,10 +469,11 @@ const smallProjects = [
     tags: ["Next.js", "React", "TypeScript", "Data Viz"],
     accentColor: "#D946EF",
     initials: "WI",
+    image: { src: "/projects/wisc.webp", alt: "Gráfica de perfil WISC-IV" },
   },
 ];
 
-function BrowserMockup({ content }: { content: typeof projects[0]["mockupContent"] }) {
+function BrowserMockup({ content }: { content: MockupContent }) {
   return (
     <div
       style={{
@@ -511,7 +603,7 @@ function BrowserMockup({ content }: { content: typeof projects[0]["mockupContent
   );
 }
 
-function PhoneMockup({ content }: { content: typeof projects[0]["mockupContent"] }) {
+function PhoneMockup({ content }: { content: MockupContent }) {
   return (
     <div
       style={{
@@ -595,7 +687,7 @@ export default function Projects() {
         style={{
           width: 600,
           height: 600,
-          background: "radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
           top: "0%",
           right: "10%",
           zIndex: 0,
@@ -606,7 +698,7 @@ export default function Projects() {
         style={{
           width: 500,
           height: 500,
-          background: "radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(76,29,149,0.1) 0%, transparent 70%)",
           bottom: "10%",
           left: "0%",
           zIndex: 0,
@@ -636,7 +728,7 @@ export default function Projects() {
                 fontSize: "clamp(2rem, 4vw, 2.8rem)",
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
-                color: "#F1F5F9",
+                color: "#F5F3FF",
                 margin: 0,
               }}
             >
@@ -649,14 +741,14 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ color: "#475569", fontSize: "0.95rem", margin: "12px 0 0", lineHeight: 1.6, maxWidth: 480 }}
+              style={{ color: "#5C5277", fontSize: "0.95rem", margin: "12px 0 0", lineHeight: 1.6, maxWidth: 480 }}
             >
               Proyectos reales entregados a clientes. Cada uno construido con atención al detalle,
-              rendimiento y experiencia de usuario.
+              rendimiento y experiencia de usuario. Las capturas de sistemas internos usan datos de demostración.
             </motion.p>
           </div>
 
-          {/* Projects mascot */}
+          {/* Brand mark */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -668,19 +760,13 @@ export default function Projects() {
               style={{
                 position: "absolute",
                 inset: "10%",
-                background: "radial-gradient(circle, rgba(139,92,246,0.2) 0%, rgba(255,107,53,0.1) 60%, transparent 80%)",
+                background: "radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(76,29,149,0.1) 60%, transparent 80%)",
                 filter: "blur(24px)",
                 zIndex: 0,
               }}
             />
             <div className="animate-float" style={{ position: "relative", zIndex: 1 }}>
-              <Image
-                src="/proyectos.png"
-                alt="NEXA WEB — proyectos realizados"
-                width={220}
-                height={220}
-                style={{ objectFit: "contain" }}
-              />
+              <NexaMark size={160} />
             </div>
           </motion.div>
         </div>
@@ -693,10 +779,10 @@ export default function Projects() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.8, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="project-card"
             >
-              <div className="project-card-grid">
+              <div className={`project-card-grid${project.images ? " has-gallery" : ""}`}>
                 <div className="project-card-content">
                   <div
                     style={{
@@ -722,7 +808,7 @@ export default function Projects() {
                         opacity: 0.8,
                       }}
                     >
-                      0{i + 1} — {project.subtitle}
+                      {String(i + 1).padStart(2, "0")} — {project.subtitle}
                     </div>
 
                     <h3
@@ -730,7 +816,7 @@ export default function Projects() {
                         fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
                         fontWeight: 800,
                         letterSpacing: "-0.03em",
-                        color: "#F1F5F9",
+                        color: "#F5F3FF",
                         margin: "0 0 16px",
                         lineHeight: 1.1,
                       }}
@@ -740,7 +826,7 @@ export default function Projects() {
 
                     <p
                       style={{
-                        color: "#64748B",
+                        color: "#8B7FA8",
                         fontSize: "0.92rem",
                         lineHeight: 1.7,
                         margin: 0,
@@ -826,25 +912,15 @@ export default function Projects() {
                           <circle cx="12" cy="12" r="10" />
                           <path d="M12 6v6l4 2" />
                         </svg>
-                        En desarrollo
+                        {project.status ?? "En desarrollo"}
                       </span>
                     )}
                   </div>
                 </div>
 
                 <div
-                  style={{
-                    padding: "40px 44px 40px 20px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: `linear-gradient(135deg, ${project.gradientFrom}40, ${project.gradientTo}40)`,
-                    borderLeft: "1px solid rgba(255,255,255,0.04)",
-                    minWidth: 280,
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
-                  className="hidden md:flex"
+                  className={`project-card-media${project.images ? "" : " project-card-media-mockup"}`}
+                  style={{ background: `linear-gradient(135deg, ${project.gradientFrom}40, ${project.gradientTo}40)` }}
                 >
                   <div
                     style={{
@@ -853,17 +929,21 @@ export default function Projects() {
                       background: `radial-gradient(circle at 60% 40%, ${project.accentColor}12, transparent 70%)`,
                     }}
                   />
-                  <motion.div
-                    animate={{ y: [0, -10, 0] }}
-                    transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                    style={{ position: "relative", zIndex: 1 }}
-                  >
-                    {project.mockupType === "phone" ? (
-                      <PhoneMockup content={project.mockupContent} />
-                    ) : (
-                      <BrowserMockup content={project.mockupContent} />
-                    )}
-                  </motion.div>
+                  {project.images ? (
+                    <ProjectGallery images={project.images} accentColor={project.accentColor} title={project.title} />
+                  ) : project.mockupContent ? (
+                    <motion.div
+                      animate={{ y: [0, -10, 0] }}
+                      transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                      style={{ position: "relative", zIndex: 1 }}
+                    >
+                      {project.mockupType === "phone" ? (
+                        <PhoneMockup content={project.mockupContent} />
+                      ) : (
+                        <BrowserMockup content={project.mockupContent} />
+                      )}
+                    </motion.div>
+                  ) : null}
                 </div>
               </div>
             </motion.div>
@@ -883,14 +963,14 @@ export default function Projects() {
               fontSize: "clamp(1.4rem, 3vw, 1.8rem)",
               fontWeight: 700,
               letterSpacing: "-0.02em",
-              color: "#F1F5F9",
+              color: "#F5F3FF",
               margin: 0,
             }}
           >
             Más{" "}
             <span className="gradient-text-orange">proyectos</span>
           </h3>
-          <p style={{ color: "#475569", fontSize: "0.9rem", margin: "8px 0 0", lineHeight: 1.6 }}>
+          <p style={{ color: "#5C5277", fontSize: "0.9rem", margin: "8px 0 0", lineHeight: 1.6 }}>
             Apps móviles, plataformas web y proyectos adicionales desarrollados.
           </p>
         </motion.div>
@@ -943,6 +1023,11 @@ export default function Projects() {
               />
 
               <div style={{ position: "relative", zIndex: 1 }}>
+                {project.image && (
+                  <div style={{ marginBottom: 20 }}>
+                    <ProjectGallery images={[project.image]} accentColor={project.accentColor} title={project.title} />
+                  </div>
+                )}
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
                   <div
                     style={{
@@ -968,7 +1053,7 @@ export default function Projects() {
                       style={{
                         fontSize: "1rem",
                         fontWeight: 700,
-                        color: "#F1F5F9",
+                        color: "#F5F3FF",
                         letterSpacing: "-0.01em",
                       }}
                     >
@@ -982,7 +1067,7 @@ export default function Projects() {
 
                 <p
                   style={{
-                    color: "#64748B",
+                    color: "#8B7FA8",
                     fontSize: "0.85rem",
                     lineHeight: 1.65,
                     margin: "0 0 20px",

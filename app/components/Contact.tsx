@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import NexaMark from "./NexaMark";
 
 const contactLinks = [
   {
@@ -9,9 +9,9 @@ const contactLinks = [
     value: "emy.rodriguezc28@gmail.com",
     display: "emy.rodriguezc28\n@gmail.com",
     href: "mailto:emy.rodriguezc28@gmail.com?subject=Proyecto%20-%20NEXA%20WEB&body=Hola%20Emiliano%2C%20me%20interesa%20trabajar%20contigo...",
-    color: "#FF6B35",
-    gradient: "linear-gradient(135deg, #FF6B35, #FF8C42)",
-    glow: "rgba(255,107,53,0.3)",
+    color: "#7C3AED",
+    gradient: "linear-gradient(135deg, #7C3AED, #4C1D95)",
+    glow: "rgba(124,58,237,0.35)",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -79,7 +79,7 @@ export default function Contact() {
         style={{
           width: 700,
           height: 700,
-          background: "radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
           top: "10%",
           left: "50%",
           transform: "translateX(-50%)",
@@ -91,7 +91,7 @@ export default function Contact() {
         style={{
           width: 400,
           height: 400,
-          background: "radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(76,29,149,0.1) 0%, transparent 70%)",
           bottom: "0%",
           right: "0%",
           zIndex: 0,
@@ -126,7 +126,7 @@ export default function Contact() {
                 fontSize: "clamp(2.2rem, 5vw, 3.2rem)",
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
-                color: "#F1F5F9",
+                color: "#F5F3FF",
                 margin: "0 0 16px",
                 lineHeight: 1.1,
               }}
@@ -134,7 +134,7 @@ export default function Contact() {
               Hagamos algo{" "}
               <span className="gradient-text-orange">increíble</span>
               <br />
-              <span style={{ color: "#475569", fontSize: "0.75em" }}>juntos.</span>
+              <span style={{ color: "#5C5277", fontSize: "0.75em" }}>juntos.</span>
             </motion.h2>
 
             <motion.p
@@ -144,7 +144,7 @@ export default function Contact() {
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 fontSize: "1rem",
-                color: "#64748B",
+                color: "#8B7FA8",
                 maxWidth: 440,
                 lineHeight: 1.7,
                 margin: "0 auto",
@@ -156,7 +156,7 @@ export default function Contact() {
             </motion.p>
           </div>
 
-          {/* Contact mascot */}
+          {/* Brand mark */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: 20 }}
             whileInView={{ opacity: 1, scale: 1, x: 0 }}
@@ -168,19 +168,13 @@ export default function Contact() {
               style={{
                 position: "absolute",
                 inset: "10%",
-                background: "radial-gradient(circle, rgba(255,107,53,0.2) 0%, rgba(59,130,246,0.12) 60%, transparent 80%)",
+                background: "radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(76,29,149,0.12) 60%, transparent 80%)",
                 filter: "blur(30px)",
                 zIndex: 0,
               }}
             />
             <div className="animate-float" style={{ position: "relative", zIndex: 1 }}>
-              <Image
-                src="/contacto.png"
-                alt="NEXA WEB — contáctanos"
-                width={260}
-                height={260}
-                style={{ objectFit: "contain" }}
-              />
+              <NexaMark size={180} />
             </div>
           </motion.div>
         </div>
@@ -237,10 +231,10 @@ export default function Contact() {
                 {contact.icon}
               </div>
               <div>
-                <div style={{ fontSize: "0.7rem", color: "#475569", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>
+                <div style={{ fontSize: "0.7rem", color: "#5C5277", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 6 }}>
                   {contact.label}
                 </div>
-                <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#94A3B8", lineHeight: 1.4, whiteSpace: "pre-line" }}>
+                <div style={{ fontSize: "0.82rem", fontWeight: 600, color: "#A79BC9", lineHeight: 1.4, whiteSpace: "pre-line" }}>
                   {contact.display}
                 </div>
                 {contact.status && (

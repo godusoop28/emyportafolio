@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { NexaLockup } from "./NexaMark";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -27,7 +27,7 @@ export default function Footer() {
           transform: "translateX(-50%)",
           width: "60%",
           height: 1,
-          background: "linear-gradient(to right, transparent, rgba(255,107,53,0.2), rgba(59,130,246,0.2), transparent)",
+          background: "linear-gradient(to right, transparent, rgba(124,58,237,0.25), rgba(192,132,252,0.25), transparent)",
         }}
       />
 
@@ -43,17 +43,10 @@ export default function Footer() {
         >
           {/* Logo + copy */}
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <Link href="/" style={{ display: "flex", alignItems: "center", position: "relative" }}>
-              <div style={{ position: "relative", height: 32, width: 100 }}>
-                <Image
-                  src="/logo.png"
-                  alt="NEXA WEB"
-                  fill
-                  style={{ objectFit: "contain", objectPosition: "left center", filter: "opacity(0.8)" }}
-                />
-              </div>
+            <Link href="/" style={{ display: "flex", alignItems: "center", opacity: 0.85 }}>
+              <NexaLockup size={24} tone="dim" />
             </Link>
-            <span style={{ fontSize: "0.78rem", color: "#475569", fontWeight: 500 }}>
+            <span style={{ fontSize: "0.78rem", color: "#5C5277", fontWeight: 500 }}>
               © {currentYear} Emiliano Rodríguez. Hecho con Next.js + TailwindCSS.
             </span>
           </div>
@@ -66,22 +59,22 @@ export default function Footer() {
               alignItems: "center",
               gap: 8,
               padding: "8px 16px",
-              background: "rgba(255,255,255,0.03)",
-              border: "1px solid rgba(255,255,255,0.06)",
+              background: "rgba(245,243,255,0.03)",
+              border: "1px solid rgba(245,243,255,0.06)",
               borderRadius: 8,
-              color: "#475569",
+              color: "#5C5277",
               fontSize: "0.78rem",
               fontWeight: 600,
               cursor: "pointer",
               transition: "all 0.2s ease",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#FF6B35";
-              e.currentTarget.style.borderColor = "rgba(255,107,53,0.2)";
+              e.currentTarget.style.color = "#C084FC";
+              e.currentTarget.style.borderColor = "rgba(124,58,237,0.25)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#475569";
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
+              e.currentTarget.style.color = "#5C5277";
+              e.currentTarget.style.borderColor = "rgba(245,243,255,0.06)";
             }}
           >
             Volver arriba

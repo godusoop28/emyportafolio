@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
+import NexaMark from "./NexaMark";
 
 const services = [
   {
@@ -14,9 +14,9 @@ const services = [
         <path d="M3 9h18M9 21V9" />
       </svg>
     ),
-    color: "#3B82F6",
-    bg: "rgba(59,130,246,0.08)",
-    border: "rgba(59,130,246,0.2)",
+    color: "#6D28D9",
+    bg: "rgba(109,40,217,0.1)",
+    border: "rgba(109,40,217,0.25)",
   },
   {
     title: "Landing pages",
@@ -26,9 +26,9 @@ const services = [
         <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
       </svg>
     ),
-    color: "#FF6B35",
-    bg: "rgba(255,107,53,0.08)",
-    border: "rgba(255,107,53,0.2)",
+    color: "#7C3AED",
+    bg: "rgba(124,58,237,0.08)",
+    border: "rgba(124,58,237,0.2)",
   },
   {
     title: "Sitios informativos y corporativos",
@@ -52,9 +52,9 @@ const services = [
         <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
       </svg>
     ),
-    color: "#10B981",
-    bg: "rgba(16,185,129,0.08)",
-    border: "rgba(16,185,129,0.2)",
+    color: "#A78BFA",
+    bg: "rgba(167,139,250,0.08)",
+    border: "rgba(167,139,250,0.2)",
   },
   {
     title: "Catálogos digitales",
@@ -67,9 +67,9 @@ const services = [
         <rect x="3" y="14" width="7" height="7" rx="1" />
       </svg>
     ),
-    color: "#F59E0B",
-    bg: "rgba(245,158,11,0.08)",
-    border: "rgba(245,158,11,0.2)",
+    color: "#9333EA",
+    bg: "rgba(147,51,234,0.08)",
+    border: "rgba(147,51,234,0.2)",
   },
   {
     title: "Integración con WhatsApp, redes y formularios",
@@ -82,6 +82,33 @@ const services = [
     color: "#25D366",
     bg: "rgba(37,211,102,0.08)",
     border: "rgba(37,211,102,0.2)",
+  },
+  {
+    title: "Sistemas empresariales a medida",
+    description: "Plataformas internas con backend propio (Spring Boot + PostgreSQL), roles y permisos, flujos operativos, reportes PDF/Excel y paneles administrativos. Desde logística hasta expedientes y contratos.",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+        <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+      </svg>
+    ),
+    color: "#F97316",
+    bg: "rgba(249,115,22,0.08)",
+    border: "rgba(249,115,22,0.2)",
+  },
+  {
+    title: "Apps móviles (Android e iOS)",
+    description: "Aplicaciones nativas en Flutter conectadas a tu API, con sesión segura, temas, pruebas automatizadas y preparación para publicar en Google Play.",
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <path d="M11 18h2" />
+      </svg>
+    ),
+    color: "#38BDF8",
+    bg: "rgba(56,189,248,0.08)",
+    border: "rgba(56,189,248,0.2)",
   },
   {
     title: "Automatización con IA (ManyChat, Make, n8n)",
@@ -106,9 +133,9 @@ const services = [
         <path d="M4 14h16l-6 8v-6l-4 1z" />
       </svg>
     ),
-    color: "#14B8A6",
-    bg: "rgba(20,184,166,0.08)",
-    border: "rgba(20,184,166,0.2)",
+    color: "#C084FC",
+    bg: "rgba(192,132,252,0.08)",
+    border: "rgba(192,132,252,0.2)",
   },
 ];
 
@@ -124,7 +151,7 @@ export default function Services() {
         style={{
           width: 600,
           height: 600,
-          background: "radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
           top: "0%",
           right: "0%",
           zIndex: 0,
@@ -135,7 +162,7 @@ export default function Services() {
         style={{
           width: 500,
           height: 500,
-          background: "radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(76,29,149,0.1) 0%, transparent 70%)",
           bottom: "10%",
           left: "-5%",
           zIndex: 0,
@@ -165,7 +192,7 @@ export default function Services() {
                 fontSize: "clamp(2rem, 4vw, 2.8rem)",
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
-                color: "#F1F5F9",
+                color: "#F5F3FF",
                 margin: "0 0 16px",
               }}
             >
@@ -179,7 +206,7 @@ export default function Services() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               style={{
-                color: "#64748B",
+                color: "#8B7FA8",
                 fontSize: "1rem",
                 lineHeight: 1.7,
                 maxWidth: 520,
@@ -187,12 +214,12 @@ export default function Services() {
               }}
             >
               Ofrezco soluciones web completas bajo la marca{" "}
-              <strong style={{ color: "#FF6B35" }}>NEXA WEB</strong> — desde el diseño hasta
+              <strong style={{ color: "#C084FC" }}>NEXA WEB</strong> — desde el diseño hasta
               el lanzamiento. Todo pensado para que tu negocio destaque en línea.
             </motion.p>
           </div>
 
-          {/* Mascot */}
+          {/* Brand mark */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9, x: 20 }}
             whileInView={{ opacity: 1, scale: 1, x: 0 }}
@@ -204,19 +231,13 @@ export default function Services() {
               style={{
                 position: "absolute",
                 inset: "10%",
-                background: "radial-gradient(circle, rgba(255,107,53,0.2) 0%, rgba(59,130,246,0.1) 60%, transparent 80%)",
+                background: "radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(76,29,149,0.12) 60%, transparent 80%)",
                 filter: "blur(30px)",
                 zIndex: 0,
               }}
             />
             <div className="animate-float-delayed" style={{ position: "relative", zIndex: 1 }}>
-              <Image
-                src="/portafolio.png"
-                alt="NEXA WEB — servicios de desarrollo web"
-                width={260}
-                height={260}
-                style={{ objectFit: "contain" }}
-              />
+              <NexaMark size={180} />
             </div>
           </motion.div>
         </div>
@@ -290,7 +311,7 @@ export default function Services() {
                   style={{
                     fontSize: "1rem",
                     fontWeight: 700,
-                    color: "#F1F5F9",
+                    color: "#F5F3FF",
                     letterSpacing: "-0.01em",
                     margin: "0 0 10px",
                     lineHeight: 1.3,
@@ -301,7 +322,7 @@ export default function Services() {
 
                 <p
                   style={{
-                    color: "#64748B",
+                    color: "#8B7FA8",
                     fontSize: "0.85rem",
                     lineHeight: 1.65,
                     margin: 0,
@@ -322,7 +343,7 @@ export default function Services() {
           transition={{ duration: 0.6, delay: 0.3 }}
           style={{ textAlign: "center", marginTop: 60 }}
         >
-          <p style={{ color: "#475569", fontSize: "0.95rem", marginBottom: 20 }}>
+          <p style={{ color: "#5C5277", fontSize: "0.95rem", marginBottom: 20 }}>
             ¿Listo para llevar tu negocio al mundo digital?
           </p>
           <Link

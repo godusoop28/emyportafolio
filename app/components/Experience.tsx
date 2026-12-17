@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import NexaMark from "./NexaMark";
 
 const experiences = [
   {
@@ -12,7 +12,7 @@ const experiences = [
     description:
       "Desarrollo de plataforma SaaS de chat con personajes de IA. Backend en Spring Boot con integración a OpenRouter para generación de texto e imágenes, sistema de autenticación JWT, planes de suscripción (Free, Trial, Premium, VIP) y créditos. Frontend en Next.js con dashboard, galería de personajes y chat en tiempo real.",
     tags: ["Next.js", "Spring Boot", "IA · OpenRouter", "JWT", "Suscripciones"],
-    color: "#38BDF8",
+    color: "#7C3AED",
     icon: "🤖",
   },
   {
@@ -23,7 +23,7 @@ const experiences = [
     description:
       "Desarrollo de plataformas a medida para empresas inmobiliarias: Renova Inversiones (sitio público + panel admin para gestión de inversiones por etapas, con API en Spring Boot) e Innova CRM (dashboard de leads, asesores, propiedades y reportes). Construidos con Next.js, TypeScript y TailwindCSS.",
     tags: ["Next.js", "Spring Boot", "TypeScript", "CRM", "Dashboard"],
-    color: "#AF8E41",
+    color: "#A855F7",
     icon: "🏢",
   },
   {
@@ -34,7 +34,7 @@ const experiences = [
     description:
       "Diseño y desarrollo del sitio web profesional del fisioterapeuta Fernando Delgado. Página multi-sección con servicios, especialidades y contacto. Desarrollado con Next.js, diseño responsivo y optimización SEO.",
     tags: ["Next.js", "React", "TailwindCSS", "SEO"],
-    color: "#3B82F6",
+    color: "#8B5CF6",
     icon: "🌐",
     url: "https://www.fstherapyfernandodelgado.com/",
   },
@@ -46,7 +46,7 @@ const experiences = [
     description:
       "Desarrollo de API REST con Spring Boot y MySQL. Integración con frontend en React (Vite). Implementación de sistema de roles, interfaces administrativas y despliegue exitoso en producción.",
     tags: ["React", "Vite", "Spring Boot", "MySQL", "Roles & Auth"],
-    color: "#10B981",
+    color: "#C084FC",
     icon: "🌐",
     url: "https://www.proyectoresiliente.org/",
   },
@@ -58,7 +58,7 @@ const experiences = [
     description:
       "Desarrollo de aplicaciones web modernas utilizando React, Next.js, Node.js y Vite. Enfocado en rendimiento, buenas prácticas y experiencia de usuario.",
     tags: ["React", "Next.js", "Node.js", "Vite"],
-    color: "#FF6B35",
+    color: "#9333EA",
     icon: "💻",
   },
   {
@@ -69,15 +69,15 @@ const experiences = [
     description:
       "Área: Desarrollo de Software Multiplataforma. Formación integral en programación, bases de datos, redes, metodologías ágiles y desarrollo de software para múltiples plataformas.",
     tags: ["Java", "C#", "Bases de Datos", "Redes", "Software Engineering"],
-    color: "#8B5CF6",
+    color: "#6D28D9",
     icon: "🎓",
   },
 ];
 
 const certifications = [
-  { name: "Spring Boot — Udemy", icon: "🌱", color: "#6DB33F" },
-  { name: "Java — Udemy", icon: "☕", color: "#FF8C42" },
-  { name: "Hackathón Código Alebrije", icon: "🏆", color: "#F59E0B" },
+  { name: "Spring Boot — Udemy", icon: "🌱", color: "#A78BFA" },
+  { name: "Java — Udemy", icon: "☕", color: "#C084FC" },
+  { name: "Hackathón Código Alebrije", icon: "🏆", color: "#7C3AED" },
 ];
 
 export default function Experience() {
@@ -91,7 +91,7 @@ export default function Experience() {
         style={{
           width: 400,
           height: 400,
-          background: "radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
           top: "20%",
           left: "5%",
           zIndex: 0,
@@ -121,7 +121,7 @@ export default function Experience() {
                 fontSize: "clamp(2rem, 4vw, 2.8rem)",
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
-                color: "#F1F5F9",
+                color: "#F5F3FF",
                 margin: "0 0 12px",
               }}
             >
@@ -134,14 +134,14 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ color: "#475569", fontSize: "0.95rem", lineHeight: 1.6, maxWidth: 480, margin: 0 }}
+              style={{ color: "#5C5277", fontSize: "0.95rem", lineHeight: 1.6, maxWidth: 480, margin: 0 }}
             >
               Mi formación académica, experiencia profesional y certificaciones que respaldan mi
               trabajo como desarrollador.
             </motion.p>
           </div>
 
-          {/* Mascot estudios */}
+          {/* Brand mark */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -153,19 +153,13 @@ export default function Experience() {
               style={{
                 position: "absolute",
                 inset: "10%",
-                background: "radial-gradient(circle, rgba(139,92,246,0.2) 0%, rgba(59,130,246,0.1) 60%, transparent 80%)",
+                background: "radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(76,29,149,0.12) 60%, transparent 80%)",
                 filter: "blur(28px)",
                 zIndex: 0,
               }}
             />
             <div className="animate-float-delayed" style={{ position: "relative", zIndex: 1 }}>
-              <Image
-                src="/estudios.png"
-                alt="NEXA WEB — estudios y formación"
-                width={220}
-                height={220}
-                style={{ objectFit: "contain" }}
-              />
+              <NexaMark size={160} />
             </div>
           </motion.div>
         </div>
@@ -183,7 +177,7 @@ export default function Experience() {
                   top: 0,
                   bottom: 0,
                   width: 2,
-                  background: "linear-gradient(to bottom, #FF6B35, #3B82F6, #8B5CF6, transparent)",
+                  background: "linear-gradient(to bottom, #7C3AED, #A855F7, #C084FC, transparent)",
                   borderRadius: 2,
                 }}
               />
@@ -266,7 +260,7 @@ export default function Experience() {
                             style={{
                               fontSize: "0.95rem",
                               fontWeight: 700,
-                              color: "#F1F5F9",
+                              color: "#F5F3FF",
                               margin: "0 0 2px",
                               letterSpacing: "-0.01em",
                             }}
@@ -292,7 +286,7 @@ export default function Experience() {
                             borderRadius: 20,
                             fontSize: "0.68rem",
                             fontWeight: 600,
-                            color: "#64748B",
+                            color: "#8B7FA8",
                             whiteSpace: "nowrap",
                           }}
                         >
@@ -302,7 +296,7 @@ export default function Experience() {
 
                       <p
                         style={{
-                          color: "#64748B",
+                          color: "#8B7FA8",
                           fontSize: "0.85rem",
                           lineHeight: 1.7,
                           margin: "12px 0",
@@ -378,7 +372,7 @@ export default function Experience() {
               style={{
                 fontSize: "0.8rem",
                 fontWeight: 700,
-                color: "#475569",
+                color: "#5C5277",
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
                 margin: 0,
@@ -420,7 +414,7 @@ export default function Experience() {
                   style={{
                     fontSize: "0.82rem",
                     fontWeight: 600,
-                    color: "#94A3B8",
+                    color: "#A79BC9",
                     lineHeight: 1.3,
                   }}
                 >
@@ -436,11 +430,11 @@ export default function Experience() {
                 borderRadius: 14,
                 padding: "20px",
                 marginTop: 8,
-                background: "linear-gradient(135deg, rgba(255,107,53,0.06), rgba(59,130,246,0.06))",
-                borderColor: "rgba(255,107,53,0.12)",
+                background: "linear-gradient(135deg, rgba(124,58,237,0.08), rgba(192,132,252,0.06))",
+                borderColor: "rgba(124,58,237,0.15)",
               }}
             >
-              <div style={{ fontSize: "0.7rem", color: "#64748B", marginBottom: 8, letterSpacing: "0.05em", textTransform: "uppercase", fontWeight: 600 }}>
+              <div style={{ fontSize: "0.7rem", color: "#8B7FA8", marginBottom: 8, letterSpacing: "0.05em", textTransform: "uppercase", fontWeight: 600 }}>
                 Información
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -451,8 +445,8 @@ export default function Experience() {
                   { label: "Disponibilidad", value: "Inmediata" },
                 ].map((item) => (
                   <div key={item.label} style={{ display: "flex", justifyContent: "space-between" }}>
-                    <span style={{ fontSize: "0.78rem", color: "#475569", fontWeight: 500 }}>{item.label}</span>
-                    <span style={{ fontSize: "0.78rem", color: "#94A3B8", fontWeight: 600 }}>{item.value}</span>
+                    <span style={{ fontSize: "0.78rem", color: "#5C5277", fontWeight: 500 }}>{item.label}</span>
+                    <span style={{ fontSize: "0.78rem", color: "#A79BC9", fontWeight: 600 }}>{item.value}</span>
                   </div>
                 ))}
               </div>

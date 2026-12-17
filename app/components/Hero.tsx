@@ -1,16 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
+import OrbitVisual from "./OrbitVisual";
 
 const floatingBadges = [
   { label: "React", color: "#61DAFB", bg: "rgba(97,218,251,0.1)", delay: 0 },
   { label: "Next.js", color: "#E5E5E5", bg: "rgba(255,255,255,0.07)", delay: 0.8 },
   { label: "Spring Boot", color: "#6DB33F", bg: "rgba(109,179,63,0.1)", delay: 1.4 },
   { label: "React Native", color: "#61DAFB", bg: "rgba(97,218,251,0.07)", delay: 2 },
-  { label: "Java", color: "#FF8C42", bg: "rgba(255,140,66,0.1)", delay: 0.4 },
-  { label: "MySQL", color: "#4479A1", bg: "rgba(68,121,161,0.1)", delay: 1.2 },
+  { label: "n8n / Make", color: "#C084FC", bg: "rgba(192,132,252,0.1)", delay: 0.4 },
+  { label: "IA", color: "#A855F7", bg: "rgba(168,85,247,0.1)", delay: 1.2 },
 ];
 
 export default function Hero() {
@@ -18,12 +18,12 @@ export default function Hero() {
     <section
       id="hero"
       style={{
-        minHeight: "100vh",
+        minHeight: "92vh",
         display: "flex",
         alignItems: "center",
         position: "relative",
         overflow: "hidden",
-        paddingTop: 80,
+        paddingTop: 100,
         paddingBottom: 60,
       }}
     >
@@ -33,9 +33,9 @@ export default function Hero() {
         style={{
           width: 700,
           height: 700,
-          background: "radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%)",
-          top: "5%",
-          right: "-10%",
+          background: "radial-gradient(circle, rgba(124,58,237,0.14) 0%, transparent 70%)",
+          top: "0%",
+          right: "-15%",
         }}
       />
       <div
@@ -43,9 +43,9 @@ export default function Hero() {
         style={{
           width: 600,
           height: 600,
-          background: "radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)",
-          bottom: "5%",
-          left: "-10%",
+          background: "radial-gradient(circle, rgba(76,29,149,0.16) 0%, transparent 70%)",
+          bottom: "0%",
+          left: "-15%",
         }}
       />
 
@@ -55,8 +55,8 @@ export default function Hero() {
           position: "absolute",
           inset: 0,
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px)
+            linear-gradient(rgba(245,243,255,0.02) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(245,243,255,0.02) 1px, transparent 1px)
           `,
           backgroundSize: "60px 60px",
           mask: "radial-gradient(ellipse at center, transparent 20%, black 80%)",
@@ -94,18 +94,16 @@ export default function Hero() {
             >
               <h1
                 style={{
-                  fontSize: "clamp(2.4rem, 6vw, 5rem)",
+                  fontSize: "clamp(2.4rem, 6vw, 4.6rem)",
                   fontWeight: 800,
-                  lineHeight: 1.05,
+                  lineHeight: 1.06,
                   letterSpacing: "-0.03em",
-                  color: "#F1F5F9",
+                  color: "#F5F3FF",
                   margin: 0,
                 }}
               >
-                Desarrollo web{" "}
-                <span className="gradient-text-orange">moderno</span>
-                <br />
-                para tu negocio
+                Diseñamos lo que{" "}
+                <span className="gradient-text-violet">otros aún imaginan</span>
               </h1>
             </motion.div>
 
@@ -121,12 +119,12 @@ export default function Hero() {
                   alignItems: "center",
                   gap: 10,
                   padding: "8px 20px",
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "rgba(245,243,255,0.03)",
+                  border: "1px solid rgba(245,243,255,0.08)",
                   borderRadius: 50,
                   fontSize: "0.88rem",
                   fontWeight: 600,
-                  color: "#94A3B8",
+                  color: "#A79BC9",
                   letterSpacing: "0.02em",
                 }}
               >
@@ -135,11 +133,11 @@ export default function Hero() {
                     width: 8,
                     height: 8,
                     borderRadius: "50%",
-                    background: "linear-gradient(135deg, #FF6B35, #3B82F6)",
+                    background: "linear-gradient(135deg, #7C3AED, #C084FC)",
                     flexShrink: 0,
                   }}
                 />
-                NEXA WEB — Presencia digital profesional
+                NEXA WEB — Web, automatización, APIs e IA
               </div>
             </motion.div>
 
@@ -150,18 +148,18 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 fontSize: "clamp(0.95rem, 2vw, 1.15rem)",
-                color: "#64748B",
+                color: "#8B7FA8",
                 maxWidth: 480,
                 lineHeight: 1.7,
                 fontWeight: 400,
                 margin: 0,
               }}
             >
-              Lleva tu presencia digital al{" "}
-              <span style={{ color: "#94A3B8", fontWeight: 600 }}>
+              Lleva tu negocio al{" "}
+              <span style={{ color: "#C4B8E0", fontWeight: 600 }}>
                 siguiente nivel
               </span>{" "}
-              — sitios rápidos, modernos y adaptados a tu marca.
+              — sitios rápidos y modernos, automatización con IA e integraciones que hacen crecer tu operación.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -172,7 +170,14 @@ export default function Hero() {
               style={{ display: "flex", gap: 14, flexWrap: "wrap", justifyContent: "center" }}
               className="md:justify-start"
             >
-              <Link href="/proyectos" className="btn-primary" style={{ textDecoration: "none" }}>
+              <Link href="/contacto" className="btn-primary" style={{ textDecoration: "none" }}>
+                Iniciar un proyecto
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </Link>
+              <Link href="/proyectos" className="btn-secondary" style={{ textDecoration: "none" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <rect x="3" y="3" width="7" height="7" rx="1" />
                   <rect x="14" y="3" width="7" height="7" rx="1" />
@@ -180,13 +185,6 @@ export default function Hero() {
                   <rect x="3" y="14" width="7" height="7" rx="1" />
                 </svg>
                 Ver proyectos
-              </Link>
-              <Link href="/contacto" className="btn-secondary" style={{ textDecoration: "none" }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-                Contactarme
               </Link>
             </motion.div>
 
@@ -228,7 +226,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right: Banner image */}
+          {/* Right: Orbit visual */}
           <motion.div
             initial={{ opacity: 0, x: 40, scale: 0.96 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -240,32 +238,17 @@ export default function Hero() {
               position: "relative",
             }}
           >
-            {/* Glow behind image */}
             <div
               style={{
                 position: "absolute",
                 inset: "10%",
-                background: "radial-gradient(circle, rgba(255,107,53,0.2) 0%, rgba(59,130,246,0.15) 50%, transparent 80%)",
+                background: "radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(76,29,149,0.14) 50%, transparent 80%)",
                 filter: "blur(40px)",
                 zIndex: 0,
               }}
             />
-            <div
-              className="animate-float"
-              style={{
-                position: "relative",
-                zIndex: 1,
-                aspectRatio: "1 / 1",
-              }}
-            >
-              <Image
-                src="/banner.png"
-                alt="NEXA WEB — Desarrollo web profesional"
-                width={480}
-                height={480}
-                style={{ objectFit: "contain", width: "100%", height: "auto" }}
-                priority
-              />
+            <div style={{ position: "relative", zIndex: 1, aspectRatio: "1 / 1" }}>
+              <OrbitVisual />
             </div>
           </motion.div>
 
@@ -286,7 +269,7 @@ export default function Hero() {
           flexDirection: "column",
           alignItems: "center",
           gap: 6,
-          color: "#475569",
+          color: "#5C5277",
           fontSize: "0.7rem",
           letterSpacing: "0.1em",
           textTransform: "uppercase",
@@ -299,7 +282,7 @@ export default function Hero() {
           style={{
             width: 20,
             height: 32,
-            border: "1.5px solid rgba(255,255,255,0.1)",
+            border: "1.5px solid rgba(245,243,255,0.1)",
             borderRadius: 10,
             display: "flex",
             justifyContent: "center",
@@ -310,7 +293,7 @@ export default function Hero() {
             style={{
               width: 4,
               height: 8,
-              background: "linear-gradient(to bottom, #FF6B35, transparent)",
+              background: "linear-gradient(to bottom, #7C3AED, transparent)",
               borderRadius: 2,
             }}
           />

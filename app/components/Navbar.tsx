@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { NexaLockup } from "./NexaMark";
 
 const navLinks = [
   { label: "Inicio", href: "/" },
@@ -52,13 +52,13 @@ export default function Navbar() {
         <div
           style={{
             background: scrolled
-              ? "rgba(6, 6, 17, 0.92)"
-              : "rgba(6, 6, 17, 0.5)",
+              ? "rgba(5, 2, 11, 0.92)"
+              : "rgba(5, 2, 11, 0.5)",
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
             borderBottom: scrolled
-              ? "1px solid rgba(255,255,255,0.07)"
-              : "1px solid rgba(255,255,255,0.03)",
+              ? "1px solid rgba(245,243,255,0.07)"
+              : "1px solid rgba(245,243,255,0.03)",
             transition: "all 0.4s ease",
           }}
         >
@@ -67,21 +67,12 @@ export default function Navbar() {
             <Link href="/" className="flex items-center group">
               <div
                 style={{
-                  position: "relative",
-                  height: 38,
-                  width: 130,
                   transition: "transform 0.3s ease, filter 0.3s ease",
-                  filter: "drop-shadow(0 0 12px rgba(255,107,53,0.25))",
+                  filter: "drop-shadow(0 0 12px rgba(124,58,237,0.3))",
                 }}
                 className="group-hover:scale-105"
               >
-                <Image
-                  src="/logo.png"
-                  alt="NEXA WEB"
-                  fill
-                  style={{ objectFit: "contain", objectPosition: "left center" }}
-                  priority
-                />
+                <NexaLockup size={30} />
               </div>
             </Link>
 
@@ -96,12 +87,12 @@ export default function Navbar() {
                     borderRadius: 8,
                     fontSize: "0.85rem",
                     fontWeight: isActive(link.href) ? 600 : 500,
-                    color: isActive(link.href) ? "#FF6B35" : "#94A3B8",
+                    color: isActive(link.href) ? "#C084FC" : "#A79BC9",
                     background: isActive(link.href)
-                      ? "rgba(255,107,53,0.08)"
+                      ? "rgba(124,58,237,0.1)"
                       : "transparent",
                     border: isActive(link.href)
-                      ? "1px solid rgba(255,107,53,0.15)"
+                      ? "1px solid rgba(124,58,237,0.2)"
                       : "1px solid transparent",
                     transition: "all 0.2s ease",
                     textDecoration: "none",
@@ -109,13 +100,13 @@ export default function Navbar() {
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive(link.href)) {
-                      e.currentTarget.style.color = "#F1F5F9";
-                      e.currentTarget.style.background = "rgba(255,255,255,0.05)";
+                      e.currentTarget.style.color = "#F5F3FF";
+                      e.currentTarget.style.background = "rgba(245,243,255,0.05)";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isActive(link.href)) {
-                      e.currentTarget.style.color = "#94A3B8";
+                      e.currentTarget.style.color = "#A79BC9";
                       e.currentTarget.style.background = "transparent";
                     }
                   }}
@@ -148,7 +139,7 @@ export default function Navbar() {
                   display: "block",
                   width: 22,
                   height: 2,
-                  background: "#F1F5F9",
+                  background: "#F5F3FF",
                   borderRadius: 2,
                   transformOrigin: "center",
                 }}
@@ -159,7 +150,7 @@ export default function Navbar() {
                   display: "block",
                   width: 22,
                   height: 2,
-                  background: "#F1F5F9",
+                  background: "#F5F3FF",
                   borderRadius: 2,
                 }}
               />
@@ -169,7 +160,7 @@ export default function Navbar() {
                   display: "block",
                   width: 22,
                   height: 2,
-                  background: "#F1F5F9",
+                  background: "#F5F3FF",
                   borderRadius: 2,
                   transformOrigin: "center",
                 }}
@@ -210,7 +201,7 @@ export default function Navbar() {
                     style={{
                       fontSize: "1.4rem",
                       fontWeight: isActive(link.href) ? 700 : 600,
-                      color: isActive(link.href) ? "#FF6B35" : "#94A3B8",
+                      color: isActive(link.href) ? "#C084FC" : "#A79BC9",
                       display: "block",
                       padding: "12px 32px",
                       borderRadius: 12,

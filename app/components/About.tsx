@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import NexaMark from "./NexaMark";
 
 const stats = [
-  { value: "2+", label: "Años de experiencia", color: "#FF6B35" },
-  { value: "30+", label: "Tecnologías dominadas", color: "#3B82F6" },
-  { value: "15+", label: "Proyectos entregados", color: "#8B5CF6" },
+  { value: "2+", label: "Años de experiencia", color: "#7C3AED" },
+  { value: "30+", label: "Tecnologías dominadas", color: "#A855F7" },
+  { value: "25+", label: "Proyectos desarrollados", color: "#C084FC" },
 ];
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
         style={{
           width: 400,
           height: 400,
-          background: "radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
           top: "20%",
           right: "0%",
           zIndex: 0,
@@ -56,7 +56,7 @@ export default function About() {
                 fontWeight: 800,
                 lineHeight: 1.1,
                 letterSpacing: "-0.03em",
-                color: "#F1F5F9",
+                color: "#F5F3FF",
                 margin: 0,
               }}
             >
@@ -64,39 +64,39 @@ export default function About() {
               <span className="gradient-text-orange">que importa</span>
             </h2>
 
-            <p style={{ color: "#64748B", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
+            <p style={{ color: "#8B7FA8", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
               Soy un desarrollador de software de 22 años con sede en{" "}
-              <strong style={{ color: "#94A3B8" }}>Cuernavaca, Morelos</strong>, especializado en
+              <strong style={{ color: "#A79BC9" }}>Cuernavaca, Morelos</strong>, especializado en
               el desarrollo de aplicaciones web y móviles de alto rendimiento.
             </p>
 
-            <p style={{ color: "#64748B", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
+            <p style={{ color: "#8B7FA8", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
               Me enfoco en construir{" "}
-              <strong style={{ color: "#94A3B8" }}>APIs REST robustas</strong> con Spring Boot,
+              <strong style={{ color: "#A79BC9" }}>APIs REST robustas</strong> con Spring Boot,
               frontends modernos con{" "}
-              <strong style={{ color: "#94A3B8" }}>React y Next.js</strong>, y aplicaciones
-              móviles con <strong style={{ color: "#94A3B8" }}>React Native (Expo)</strong>. Mi
+              <strong style={{ color: "#A79BC9" }}>React y Next.js</strong>, y aplicaciones
+              móviles con <strong style={{ color: "#A79BC9" }}>Flutter y React Native</strong>. Mi
               meta es entregar soluciones escalables, limpias y con excelente experiencia de
               usuario.
             </p>
 
-            <p style={{ color: "#64748B", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
+            <p style={{ color: "#8B7FA8", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
               Actualmente culminando mi{" "}
-              <strong style={{ color: "#94A3B8" }}>TSU en Tecnologías de la Información</strong>{" "}
+              <strong style={{ color: "#A79BC9" }}>TSU en Tecnologías de la Información</strong>{" "}
               en la UTEZ (2021-2026) y disponible para proyectos freelance. Con{" "}
-              <strong style={{ color: "#94A3B8" }}>Cédula Profesional: 15597124</strong>.
+              <strong style={{ color: "#A79BC9" }}>Cédula Profesional: 15597124</strong>.
             </p>
 
-            <p style={{ color: "#64748B", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
+            <p style={{ color: "#8B7FA8", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
               También diseño{" "}
-              <strong style={{ color: "#94A3B8" }}>automatizaciones con IA</strong> que conectan
+              <strong style={{ color: "#A79BC9" }}>automatizaciones con IA</strong> que conectan
               WhatsApp, ManyChat, Make y n8n con CRMs como Pipedrive y Monday.com, para captar y
               dar seguimiento a clientes sin trabajo manual.
             </p>
 
-            <p style={{ color: "#64748B", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
+            <p style={{ color: "#8B7FA8", lineHeight: 1.8, fontSize: "1rem", margin: 0 }}>
               Esa experiencia también me llevó al mundo de los{" "}
-              <strong style={{ color: "#94A3B8" }}>datos e integraciones</strong>: construyo
+              <strong style={{ color: "#A79BC9" }}>datos e integraciones</strong>: construyo
               pipelines que ingieren, transforman, enriquecen y sincronizan información entre
               APIs externas (EasyBroker, Google Sheets, Vimeo), CRMs y paneles de administración
               propios.
@@ -129,14 +129,13 @@ export default function About() {
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             style={{ display: "flex", flexDirection: "column", gap: 20, alignItems: "center" }}
           >
-            {/* Mascot image */}
+            {/* Brand mark */}
             <div style={{ position: "relative", width: "100%" }}>
-              {/* Glow behind mascot */}
               <div
                 style={{
                   position: "absolute",
                   inset: "15%",
-                  background: "radial-gradient(circle, rgba(255,107,53,0.18) 0%, rgba(59,130,246,0.12) 60%, transparent 80%)",
+                  background: "radial-gradient(circle, rgba(124,58,237,0.22) 0%, rgba(76,29,149,0.14) 60%, transparent 80%)",
                   filter: "blur(32px)",
                   zIndex: 0,
                   borderRadius: "50%",
@@ -144,15 +143,9 @@ export default function About() {
               />
               <div
                 className="animate-float"
-                style={{ position: "relative", zIndex: 1, maxWidth: 320, margin: "0 auto" }}
+                style={{ position: "relative", zIndex: 1, maxWidth: 220, margin: "0 auto" }}
               >
-                <Image
-                  src="/alzando-manos.png"
-                  alt="NEXA WEB mascota — saludando"
-                  width={320}
-                  height={320}
-                  style={{ objectFit: "contain", width: "100%", height: "auto" }}
-                />
+                <NexaMark size={220} />
               </div>
             </div>
 
@@ -185,7 +178,7 @@ export default function About() {
                   <div
                     style={{
                       fontSize: "0.7rem",
-                      color: "#475569",
+                      color: "#5C5277",
                       marginTop: 4,
                       lineHeight: 1.3,
                       fontWeight: 500,

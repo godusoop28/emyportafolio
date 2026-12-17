@@ -50,7 +50,7 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#060611]">
+      <body className="min-h-full flex flex-col bg-[#05020B]">
         <div className="noise-overlay" aria-hidden="true" />
         <Navbar />
         <main className="flex-1">{children}</main>

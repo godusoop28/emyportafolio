@@ -343,13 +343,13 @@ const technologies = [
   {
     name: "REST API",
     category: "Backend",
-    color: "#FF6B35",
-    glow: "rgba(255,107,53,0.12)",
+    color: "#A855F7",
+    glow: "rgba(168,85,247,0.12)",
     icon: (
-      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF6B35" strokeWidth="1.5">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#A855F7" strokeWidth="1.5">
         <path d="M4 12h16M4 12l4-4M4 12l4 4" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="14" y="8" width="6" height="8" rx="2" fill="#FF6B35" fillOpacity="0.15" stroke="#FF6B35" strokeWidth="1.5" />
-        <circle cx="4" cy="12" r="2" fill="#FF6B35" />
+        <rect x="14" y="8" width="6" height="8" rx="2" fill="#A855F7" fillOpacity="0.15" stroke="#A855F7" strokeWidth="1.5" />
+        <circle cx="4" cy="12" r="2" fill="#A855F7" />
       </svg>
     ),
   },
@@ -365,6 +365,42 @@ const technologies = [
         <path d="M4 4c0-2.208 1.792-4 4-4h4v8H8C5.792 8 4 6.208 4 4z" fill="#F24E1E" />
         <path d="M12 0h4c2.208 0 4 1.792 4 4s-1.792 4-4 4h-4V0z" fill="#FF7262" />
         <path d="M20 12c0 2.208-1.792 4-4 4s-4-1.792-4-4 1.792-4 4-4 4 1.792 4 4z" fill="#1ABCFE" />
+      </svg>
+    ),
+  },
+  {
+    name: "FastAPI",
+    category: "Backend",
+    color: "#009688",
+    glow: "rgba(0,150,136,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="#009688" strokeWidth="1.6" />
+        <path d="M13 5l-5 8h4l-1 6 5-8h-4l1-6z" fill="#009688" />
+      </svg>
+    ),
+  },
+  {
+    name: "Prisma",
+    category: "Backend",
+    color: "#5A67D8",
+    glow: "rgba(90,103,216,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#818CF8" strokeWidth="1.6" strokeLinejoin="round">
+        <path d="M11.5 2L3 17.5l8.5 4.5L21 19z" />
+        <path d="M11.5 2l0 20" />
+      </svg>
+    ),
+  },
+  {
+    name: "Claude / OpenAI API",
+    category: "IA",
+    color: "#D97757",
+    glow: "rgba(217,119,87,0.14)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#D97757" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" />
+        <circle cx="12" cy="12" r="2" fill="#D97757" stroke="none" />
       </svg>
     ),
   },
@@ -478,6 +514,83 @@ const technologies = [
       </svg>
     ),
   },
+  {
+    name: "TanStack Query",
+    category: "Frontend",
+    color: "#FF6B6B",
+    glow: "rgba(255,107,107,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#FF6B6B" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3v6M12 15v6M3 12h6M15 12h6M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0" />
+      </svg>
+    ),
+  },
+  {
+    name: "WebSocket / STOMP",
+    category: "API",
+    color: "#34D399",
+    glow: "rgba(52,211,153,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#34D399" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 8h14l-4-4M20 16H6l4 4" />
+      </svg>
+    ),
+  },
+  {
+    name: "Flyway",
+    category: "Database",
+    color: "#F87171",
+    glow: "rgba(248,113,113,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#F87171" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 4v16M5 7l7-3l7 3M5 12h14M5 17h14" />
+      </svg>
+    ),
+  },
+  {
+    name: "Playwright",
+    category: "Testing",
+    color: "#4ADE80",
+    glow: "rgba(74,222,128,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#4ADE80" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 5h16v14H4zM8 12l3 3l5-6" />
+      </svg>
+    ),
+  },
+  {
+    name: "Agora (voz en vivo)",
+    category: "API",
+    color: "#38BDF8",
+    glow: "rgba(56,189,248,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#38BDF8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4" />
+      </svg>
+    ),
+  },
+  {
+    name: "Cloudinary",
+    category: "API",
+    color: "#818CF8",
+    glow: "rgba(129,140,248,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#818CF8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7 18a4 4 0 0 1 0-8a5 5 0 0 1 9.6-1.5A4.5 4.5 0 0 1 17 18zM12 16v-5M10 13l2-2l2 2" />
+      </svg>
+    ),
+  },
+  {
+    name: "Vite",
+    category: "Frontend",
+    color: "#C084FC",
+    glow: "rgba(192,132,252,0.12)",
+    icon: (
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#C084FC" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M13 2L4 14h7l-1 8l9-12h-7z" />
+      </svg>
+    ),
+  },
 ];
 
 const automationCategories = ["IA", "Automatización", "CRM"];
@@ -560,7 +673,7 @@ export default function TechStack() {
         style={{
           width: 500,
           height: 500,
-          background: "radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%)",
           top: "10%",
           left: "0%",
           zIndex: 0,
@@ -591,7 +704,7 @@ export default function TechStack() {
               fontSize: "clamp(2rem, 4vw, 2.8rem)",
               fontWeight: 800,
               letterSpacing: "-0.03em",
-              color: "#F1F5F9",
+              color: "#F5F3FF",
               margin: 0,
               maxWidth: 500,
             }}
@@ -611,8 +724,8 @@ export default function TechStack() {
             marginBottom: 24,
             padding: "20px 24px",
             borderRadius: 18,
-            background: "linear-gradient(135deg, rgba(20,184,166,0.06), rgba(139,61,255,0.06))",
-            border: "1px solid rgba(20,184,166,0.15)",
+            background: "linear-gradient(135deg, rgba(124,58,237,0.08), rgba(192,132,252,0.06))",
+            border: "1px solid rgba(124,58,237,0.18)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
@@ -621,7 +734,7 @@ export default function TechStack() {
               style={{
                 fontSize: "1.05rem",
                 fontWeight: 700,
-                color: "#F1F5F9",
+                color: "#F5F3FF",
                 margin: 0,
                 letterSpacing: "-0.01em",
               }}
@@ -629,7 +742,7 @@ export default function TechStack() {
               Automatización & IA
             </h3>
           </div>
-          <p style={{ color: "#64748B", fontSize: "0.85rem", margin: "0 0 20px", lineHeight: 1.6 }}>
+          <p style={{ color: "#8B7FA8", fontSize: "0.85rem", margin: "0 0 20px", lineHeight: 1.6 }}>
             Lo más reciente que domino: flujos con IA que conectan WhatsApp, chatbots y CRMs sin
             intervención manual.
           </p>
